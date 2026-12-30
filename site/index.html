@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Velvet Lab · 怪盗工具室</title>
+  <link rel="icon" href="assets/cover/mark.webp">
+  <link rel="preload" as="image" href="assets/cover/stars-red.jpg">
+  <link rel="preload" as="image" href="assets/cover/joker-complete.png">
+  <link rel="preload" as="image" href="assets/cover/masthead.webp">
+  <link rel="stylesheet" href="cover.css?v=global1">
+  <link rel="stylesheet" href="interactions.css">
+  <link rel="stylesheet" href="home-music.css">
+  <script defer src="home-music.js"></script>
+  <link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="passage.css">
+  <link rel="preload" href="assets/catalog/fracture.webp" as="image">
+  <script defer src="assets/catalog/audio.js"></script>
+  <script defer src="public-data.js"></script>
+  
+  
+  <script defer src="tarot.js"></script>
+  <script defer src="catalog.js"></script>
+  
+  <link rel="stylesheet" href="skill-book.css">
+  <script defer src="skill-data.js"></script><script defer src="skill-book.js"></script>
+  <script defer src="passage.js"></script>  <script defer src="fusion-engine.js"></script>
+  <script defer src="compendium-import.js"></script>
+  
+  
+  <script defer src="fusion-routes.js"></script>
+  <script defer src="planner-data.js"></script>
+  <script defer src="build-planner.js"></script>
+  <script defer src="build-form.js"></script>
+  <script defer src="fusion-layout.js"></script>
+  <script defer src="fusion.js"></script>
+  <link rel="stylesheet" href="recommended.css">
+  <script defer src="recommended-data.js"></script>
+  <script defer src="recommended.js"></script>
+  <script defer src="cover.js"></script>
+<link rel="stylesheet" href="dossier.css"><script defer src="dossier.js"></script><link rel="stylesheet" href="fusion-motion.css">
+</head>
+<body>
+<script src="fusion-motion.js" data-view="index"></script>
+<div class="frame" id="home">
+  <header>
+    <a class="brand" href="#home"><img src="assets/cover/mark.webp" alt=""> Velvet Lab</a>
+    <div class="creator-links" role="group" aria-label="不知名学生会长的个人主页">
+      <a href="https://b23.tv/UspSHFf" target="_blank" rel="noopener noreferrer" aria-label="哔哩哔哩" title="哔哩哔哩 · 不知名学生会长">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round">
+          <path d="m9 3 5 5m9-5-5 5"/>
+          <rect x="2.5" y="8" width="27" height="20.5" rx="5"/>
+          <path d="M10.5 16v4m11-4v4"/>
+        </svg>
+      </a>
+      <a href="https://xhslink.com/o/9IWA5noSNTo" target="_blank" rel="noopener noreferrer" aria-label="小红书" title="小红书 · 个人主页">
+        <svg aria-hidden="true" viewBox="0 0 44 32" fill="currentColor">
+          <rect x="1" y="2" width="42" height="28" rx="8"/>
+          <path fill="none" stroke="#070707" stroke-width="1.9" stroke-linejoin="round" d="M6.8 12.6 5 19.5M10 10v10.2q0 1-2.5.8m5-8.4 1.6 6.9M18.5 10l-2.4 4.6h3.8l-3.4 4 4-.7m-4.8 3.3 5-.9m.4-8h6.7m-3.5 0v8.2m-3.4 0h7.3M30 12.6h5q1.5 0 1.5 1.5v2.3m-7.1 0H39v3.4q0 1.6-3 1.1m-3.4-11v12"/>
+          <circle cx="39" cy="12" r="1.25" fill="#070707"/>
+        </svg>
+      </a>
+      <a href="https://v.douyin.com/U9RxBQeYdic/" target="_blank" rel="noopener noreferrer" aria-label="抖音" title="抖音 · 个人主页">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M17 2h5a7.6 7.6 0 0 0 7.4 7.4v5.2a12.6 12.6 0 0 1-7.4-2.4v9a9.3 9.3 0 1 1-7.8-9.2v5.4a4.05 4.05 0 1 0 2.8 3.8Z"/>
+        </svg>
+      </a>
+    </div>
+    <nav aria-label="主导航">
+      <a href="archive.html">图鉴</a>
+      <a href="fusion.html">合体计算</a>
+      <a href="#skills">技能图鉴</a>
+      <a href="#recommended">推荐面具</a>
+      <a href="#about">关于</a>
+      <a class="global-link" href="https://velvet-lab.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer" title="在新标签页打开英文版">国际版<span aria-hidden="true">↗</span></a>
+    </nav>
+    <section id="homeMusic" aria-label="首页音乐">
+      <audio id="homeAudio" preload="none"></audio>
+      <div class="mini-player">
+        <button type="button" class="hm-play" aria-label="播放首页音乐"></button>
+        <button type="button" id="hmExpand" aria-expanded="false" aria-controls="hmPanel" title="展开歌单">
+          <span id="hmTitle" aria-live="polite"></span>
+          <span class="hm-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="hm-next" aria-label="下一首"></button>
+      </div>
+      <div id="hmPanel" hidden>
+        <div class="hm-art" aria-hidden="true"><div class="hm-vinyl"></div><div class="hm-sleeve"></div></div>
+        <button id="hmClose" type="button" aria-label="收起歌单">×</button>
+        <h2>PLAY<span>LiST</span></h2>
+        <div class="hm-controls">
+          <button type="button" id="hmPrev" aria-label="上一首"></button>
+          <button type="button" class="hm-play" aria-label="播放首页音乐"></button>
+          <button type="button" class="hm-next" aria-label="下一首"></button>
+        </div>
+        <div class="hm-progress">
+          <time id="hmNow">0:00</time>
+          <input type="range" id="hmSeek" aria-label="播放进度" min="0" max="1" value="0" step=".1">
+          <time id="hmEnd"></time>
+        </div>
+        <div id="hmTracks"></div>
+        <div class="hm-bottom">
+          <button id="hmMode" type="button"></button>
+          <button id="hmMute" type="button" aria-label="静音"></button>
+          <input id="hmVolume" aria-label="首页音量" type="range" min="0" max="100" value="30">
+        </div>
+      </div>
+    </section>
+  </header>
+  <main>
+    <div class="city" aria-hidden="true"></div>
+    <div class="stroke" aria-hidden="true"></div>
+    <div class="torn" aria-hidden="true"></div>
+    <button class="joker" type="button" aria-label="Joker · 打开预告信" aria-haspopup="dialog">
+      <span class="character" aria-hidden="true">
+        <img src="assets/cover/joker-complete.png" alt="">
+        <span class="iris near"></span>
+        <span class="iris far"></span>
+        <span class="glint"></span>
+      </span>
+      <span class="invite">
+        <img src="assets/cover/calling-card.jpg" alt="">
+        <span>查看预告信 <b>↗</b></span>
+      </span>
+    </button>
+    <a class="forum-entry" href="forum/">
+      <img src="assets/cover/forum.png" alt="">
+      <span><strong>怪盗<em>论坛</em></strong><small>发帖讨论　↗</small></span>
+    </a>
+    <h1><img src="assets/cover/masthead.webp" alt="Velvet Lab · Persona 5 Royal Compendium"></h1>
+    <form role="search">
+      <div class="field">
+        <i aria-hidden="true"></i>
+        <input id="q" aria-label="搜索工具入口" placeholder="搜索图鉴、合体或推荐面具…" autocomplete="off" aria-controls="hits" aria-expanded="false" role="combobox">
+        <kbd>/</kbd>
+      </div>
+      <button type="submit">搜索</button>
+      <div id="hits" role="listbox" aria-label="工具入口" hidden></div>
+    </form>
+    <section class="deck" aria-label="工具入口">
+      <a class="card archive" href="archive.html">
+        <span class="panel" aria-hidden="true">
+          <span class="scene"></span>
+        </span>
+        <span class="tarot" aria-hidden="true"></span>
+        <img class="wing" src="assets/raven.webp" alt="">
+        <span class="label">
+          <strong><em>人格</em><em>面具</em><em>图鉴</em></strong>
+          <small>浏览面具档案</small>
+        </span>
+      </a>
+      <a class="card fusion" href="fusion.html">
+        <span class="panel" aria-hidden="true">
+          <span class="scene"></span>
+        </span>
+
+        <img class="chain" src="assets/cover/shackle.webp" alt="">
+        <span class="label">
+          <strong><em>合体</em><em>计算</em><em>器</em></strong>
+          <small>规划合体路线</small>
+        </span>
+      </a>
+      <a class="card skills" href="#skills">
+        <span class="panel" aria-hidden="true">
+          <span class="scene"></span>
+        </span>
+        <span class="scan" aria-hidden="true"></span>
+        <img class="stamp" src="assets/cover/stamp.webp" alt="">
+        <span class="label">
+          <strong><em>技能</em><em>图</em><em>鉴</em></strong>
+          <small>技能与特性查询</small>
+        </span>
+      </a>
+    </section>
+  </main>
+  <footer>
+    <span>VELVET LAB</span>
+    <button id="replay" type="button">重播开场</button>
+    <i>Persona 5 Royal</i>
+    <img src="assets/star.webp" alt="">
+  </footer>
+</div>
+
+<button id="skip" hidden>跳过开场</button>
+<dialog id="letter" aria-label="怪盗团预告信">
+  <button type="button" id="flip" aria-label="翻到预告信背面">
+    <span class="paper">
+      <img class="front" src="assets/cover/letter-front.png" alt="致诡骗师。吾等此番欲夺取的，并非诸位的秘宝，而是被繁琐合体所费的时间。理想的面具，由你决定。通往它的道路，由吾等揭晓。Velvet Lab 敬上">
+      <img class="reverse" src="assets/cover/calling-card.jpg" alt="怪盗团礼帽 · Take Your Heart" aria-hidden="true">
+    </span>
+  </button>
+  <div class="letter-actions">
+    <button id="turn" type="button">翻到背面 ↻</button>
+    <button id="fold" type="button">收起预告信 ×</button>
+  </div>
+</dialog>
+<dialog id="section" aria-labelledby="modalTitle">
+  <div class="reveal" aria-hidden="true"><i></i><i></i></div>
+  <small>VELVET LAB</small>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <div id="skillBook" hidden></div>
+  <div id="recommendations" hidden>
+    <div class="rc-tools">
+      <input type="search" aria-label="搜索推荐面具、特性或技能" placeholder="搜索面具、特性或技能…" autocomplete="off">
+      <select aria-label="筛选配装类型"><option value="">全部类型</option></select>
+    </div>
+    <div class="rc-index">
+      <div class="rc-count"><strong></strong> <span>↑ ↓ 切换配装</span></div>
+      <div class="rc-list" role="listbox" aria-label="推荐配装" tabindex="0"></div>
+    </div>
+    <article class="rc-preview" aria-live="polite">
+      <div class="rc-title"><h3></h3><span></span><button type="button">带入计算器 ↗</button></div>
+      <button type="button" class="rc-shot" aria-label="放大原图"><img alt=""><span>查看原图 ↗</span></button>
+      <div class="rc-skills"></div>
+    </article>
+    <div class="rc-empty" hidden>没有匹配的配装<button type="button">清除筛选</button></div>
+    <dialog class="rc-zoom" aria-label="游戏配装原图"><button type="button" aria-label="关闭原图"><img alt=""><span>关闭 ×</span></button></dialog>
+  </div>
+  <button id="back">返回封面 ↗</button>
+</dialog>
+<div id="catalogRoot"></div>
+</body>
+</html>

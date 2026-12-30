@@ -1,0 +1,69 @@
+#homeMusic {
+  position:absolute; right:2.4vw; top:1.15vh; z-index:8;
+  font:700 clamp(13px,min(1.13vw,2vh),28px)/1.25 'Arial','Microsoft YaHei',sans-serif;
+  color:var(--paper);
+}
+#homeMusic button{color:inherit;background:none;font:inherit;padding:0;display:flex;align-items:center;justify-content:center}
+#homeMusic button:focus-visible,#homeMusic input:focus-visible{outline:2px solid white!important;outline-offset:2px}
+#homeMusic svg{width:1.18em;height:1.18em;fill:currentColor}
+#homeMusic .mini-player{
+  display:flex;align-items:center;gap:.45em;isolation:isolate;padding:.22em .96em .22em .52em;
+  filter:drop-shadow(.14em .18em #050505);transform:rotate(-1.5deg)
+}
+.mini-player:before,.mini-player:after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(4% 5%,99% 0,96% 93%,0 100%);background:var(--paper)}
+.mini-player:after{inset:.12em .17em;background:#080808 url('assets/cover/ink.webp') center/cover}
+#homeMusic .hm-play{width:2.38em;height:2.1em;background:#f21024;clip-path:polygon(13% 0,100% 4%,89% 94%,0 100%)}
+#homeMusic .hm-play:hover{background:white;color:#d20a19}
+#homeMusic .hm-next,#hmPrev{width:1.8em;height:2em}
+#homeMusic :is(.hm-next,#hmPrev,#hmMute,#hmMode,#hmClose):hover{color:#ff3849}
+#homeMusic #hmExpand{gap:.88em;padding:.2em .22em;font-size:1.02em;min-height:2em;font-style:italic}
+#hmExpand:after{content:"";border:.32em solid transparent;border-top:.4em solid currentColor;margin-top:.4em}
+#hmExpand[aria-expanded=true]:after{transform:rotate(180deg);margin-top:-.35em}
+#hmTitle{min-width:8.6em;text-align:left}
+#hmExpand:hover #hmTitle{color:#ff4051}
+.hm-meter{height:1em;display:flex;gap:.11em;align-items:end;transform:skew(-10deg)}
+.hm-meter i{background:#ff1a28;width:.18em;height:85%;transform-origin:bottom;animation:homeBeat .54s infinite alternate ease-in-out paused}
+.hm-meter i:nth-child(2){height:62%;animation-delay:-.41s}
+.hm-meter i:nth-child(3){height:100%;animation-delay:-.82s}
+.hm-meter i:nth-child(4){height:70%;animation-delay:-.22s}
+.hm-meter i:nth-child(5){height:58%;animation-delay:-.71s}
+@keyframes homeBeat{from{transform:scaleY(.28)}to{transform:scaleY(1.1)}}
+#hmPanel{
+  position:absolute;right:.1em;top:calc(100% + .93em);width:25em;isolation:isolate;
+  padding:1.1em 1.65em 1.7em;filter:drop-shadow(.55em .62em 0 #000b);transform-origin:90% 0;
+  animation:hmUnfold .2s var(--snap);
+}
+@keyframes hmUnfold{from{opacity:0;transform:translateY(-.9em) rotate(5deg) scale(.86)}}
+#hmPanel:before,#hmPanel:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
+  clip-path:polygon(0 3%,91% 0,99% 3%,98% 76%,100% 75%,99% 96%,24% 100%,25% 98%,3% 99%)}
+#hmPanel:after{inset:.24em;background:linear-gradient(167deg,transparent 0 27%,#090909 27.2%),url('assets/cover/stars-red.jpg') center top/cover}
+#hmPanel h2{margin:.14em .65em .16em auto;width:max-content;transform:skew(-12deg) rotate(-5deg);font:900 2.26em/1 Impact,'Arial Black',sans-serif;letter-spacing:-.045em;text-shadow:.1em .08em #050505}
+#hmPanel h2 span{display:inline-block;transform:rotate(5deg) translateY(.06em);background:#080808;padding:0 .1em;letter-spacing:.01em}
+#homeMusic #hmClose{position:absolute;right:.33em;top:.15em;background:#030303;transform:rotate(8deg);width:1.04em;height:1.04em;font-size:1.7em}
+.hm-art{position:absolute;width:10em;height:6.6em;left:.4em;top:.48em;transform:rotate(-9deg);pointer-events:none}
+.hm-vinyl,.hm-sleeve{position:absolute;width:6.4em;height:6.4em}
+.hm-vinyl{right:0;border-radius:50%;border:.14em solid #050505;background:radial-gradient(circle,#080808 3%,#f8f1ee 3.6% 5%,#da0617 6% 22%,#111 23% 25%,transparent 26%),conic-gradient(from 70deg,transparent,#fff4 18deg,transparent 46deg 165deg,#fff4 202deg,transparent 222deg),repeating-radial-gradient(#0f0f0f 0 4%,#303030 4.5% 5%);animation:spinHome 4s linear infinite paused}
+.hm-vinyl:after{content:'★';position:absolute;color:white;top:33%;left:44%;font-size:.65em}
+@keyframes spinHome{to{transform:rotate(1turn)}}
+.playing :is(.hm-meter i,.hm-vinyl){animation-play-state:running}
+.hm-sleeve{background:url('assets/home-bgm/note.png') center/88% auto no-repeat,url('assets/cover/ink.webp') center/cover,#080808;border:.2em solid white;box-shadow:.19em .2em #020202}
+.hm-controls,.hm-progress,.hm-bottom{display:flex;align-items:center;gap:.66em}
+.hm-controls{margin: .7em 1.85em 1em auto;width:max-content;background:#030303;transform:rotate(-3deg);padding:.2em .56em}
+#hmPrev svg{transform:scaleX(-1)}
+#homeMusic time{font-size:.9em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-progress{padding:.55em .05em .66em}
+#homeMusic input{cursor:pointer;appearance:none;flex:1;min-width:0;height:1.1em;margin:0;background:linear-gradient(to right,#f51a2d var(--fill),#575455 var(--fill)) center/100% .28em no-repeat}
+#homeMusic input::-webkit-slider-thumb{appearance:none;background:white;height:.91em;width:.6em;transform:skew(-16deg)}
+#homeMusic #hmTracks button{width:100%;justify-content:start;gap:.95em;padding:.7em .8em;position:relative;font-weight:bold;isolation:isolate}
+#hmTracks button:before{content:"";position:absolute;inset:.06em -.36em;clip-path:polygon(4% 4%,100% 0,96% 97%,0 100%);z-index:-1}
+#hmTracks b{color:#bfbab8;font-style:italic}
+#hmTracks small{font-size:.68em;margin-left:.55em;font-style:italic}
+#hmTracks time{margin-left:auto}
+#hmTracks button:hover:before{background:#323232}
+#hmTracks button[aria-current=true]:before{background:#ed051d;transform:rotate(-1deg)}
+#hmTracks button[aria-current=true] b{color:#fff}
+.hm-bottom{padding:.75em .35em 0;margin-top:.5em;border-top:1px solid #696969;transform:rotate(-1.4deg)}
+#homeMusic #hmMode{margin-right:auto;font-size:.9em}
+#homeMusic #hmVolume{flex:0 0 32%}
+@media(prefers-reduced-motion:reduce){#homeMusic *{animation:none!important}}
+

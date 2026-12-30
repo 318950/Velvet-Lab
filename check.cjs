@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+global.window={};
+for(const f of ['skill-data','fusion-engine','planner-data','build-planner','recommended-data'])require('./site/'+f+'.js');
+const {BuildPlanner:bp,velvetSkills,RoyalFusion,recommendedBuilds}=window;
+const id=en=>velvetSkills.records.find(s=>s.en===en).id;
+const target=recommendedBuilds.find(b=>b.skills.includes('八艘跳跃')).id;
+const wanted=['Hassou Tobi','Absorb Wind','Absorb Ice','Arms Master','Apt Pupil','Insta-Heal','Absorb Psy','Absorb Nuke'].map(id);
+const it=bp.search({target,trait:id('Undying Fury'),wanted,calculator:RoyalFusion.create()});
+let r;
+do{r=it.next()}while(!r.done);
+assert.ok(!r.value.error,r.value.error);
+console.log('Yoshitsune OK',bp.people.size,velvetSkills.records.length,recommendedBuilds.length);

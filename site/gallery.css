@@ -1,0 +1,75 @@
+#catalog #layoutMode{display:none}
+#catalog [data-bgm][aria-pressed=true]{color:#ff3649}
+@media(min-width:951px){
+  #catalog.gallery .wall{background:linear-gradient(#0c0b0df5,#161317eb),url(assets/cover/ink.webp) center/48vw}
+  #catalog.gallery .wall:before{background:#ed082d url(assets/cover/stars-red.jpg) center/35vw;clip-path:polygon(0 0,100% 0,100% 11%,0 18%)}
+  #catalog.gallery .wall:after{background:#161316;clip-path:polygon(62% 0,100% 0,100% 10%,55% 14%)}
+  #catalog.gallery .poster{width:100%;height:17%;overflow:visible;inset:0 auto auto 0}
+  #catalog.gallery .poster:before,#catalog.gallery .poster:after,#catalog.gallery .poster>div:not(.headline),#catalog.gallery .poster>.phantom{display:none}
+  #catalog.gallery .headline{width:min(20vw,36vh);left:4.8%;top:11%;transform:rotate(-5deg);filter:drop-shadow(3px 5px black)}
+  #catalog.gallery h1{font-size:min(2.4vw,4.6vh)}
+  #catalog.gallery .home-link{inset:auto 3% auto auto;top:3.3%;transform:rotate(2deg);background:var(--white);color:#0a090b;clip-path:polygon(4% 0,100% 5%,90% 100%,0 94%);font-size:1em;padding:.64em 1.55em .64em 1.3em}
+  #catalog.gallery .ledger{width:91%;inset:0 4.5% 8.3%;margin:0;transform:none;display:grid;grid-template-columns:42% 58%;grid-template-rows:16vh 6.5vh minmax(0,1fr);align-items:center}
+  #catalog.gallery .catalog-tools{height:clamp(42px,6.8vh,80px);grid-column:1/-1;width:51%;margin:0 0 0 28%;rotate:-2deg}
+  #catalog.gallery .meta-line{grid-column:1;grid-row:2;height:auto;margin:0;align-self:center;font-size:1em}
+  #catalog.gallery .meta-line:after{display:none}
+  #catalog #layoutMode{display:block;padding:.4em .94em;background:var(--white);color:#191619;transform:skew(-6deg);font-size:.93em;font-weight:900}
+  #catalog #layoutMode:hover{background:var(--scarlet);color:white}
+  #catalog.gallery .sort-line{grid-area:2/2;display:flex;background:none;height:auto;clip-path:none;gap:2.1em;justify-content:flex-end;padding:0;color:#fff8e9;font-size:1em}
+  #catalog.gallery .sort-line .art-title{display:none}
+  #catalog.gallery .sort-line button:is(:hover,[data-dir=asc],[data-dir=desc]){color:#ff3a57}
+  #catalog.gallery .listwrap{grid-column:1/-1;height:100%;margin:0;min-width:0}
+  #catalog.gallery .track{right:-2%}
+  #catalog.gallery #entries{position:relative}
+  #catalog.gallery .guide{height:6.6%}
+  #catalog.gallery .guide:before{inset:-9% 0 99%}
+  #catalog.gallery .keys span:first-child:before{content:'← →　'}
+}
+@media(max-width:950px){
+  #catalog .meta-line{min-height:44px;margin-left:3%;font-size:14px}
+  #catalog #layoutMode{display:block;padding:8px 14px;background:var(--white);color:#161416;transform:skew(-6deg);font-weight:900}
+  #catalog.gallery #entries{position:relative;--cols:2;grid-auto-rows:clamp(155px,52vw,238px);gap:12px;padding:9px 10px}
+  #catalog.gallery #entries .arc{font-size:12px}
+  #catalog.gallery #entries a>span.level{font-size:22px;line-height:1}
+  #catalog.gallery #entries a>span.en{font-size:12px}
+  #catalog.gallery #entries a>span.ja{font-size:10px}
+}
+@media(min-width:520px) and (max-width:950px){
+  #catalog.gallery #entries{--cols:3;grid-auto-rows:clamp(178px,34vw,245px)}
+}
+@media(min-width:710px) and (max-width:850px){
+  #catalog.gallery #entries{--cols:4;grid-auto-rows:clamp(176px,26vw,215px)}
+}
+@media(min-width:951px){
+  #catalog.gallery #entries{--cols:6;grid-auto-rows:calc(50% - .4em);gap:.8em .96em;padding:.85em .7em 1em}
+}
+/* The card itself is shared across desktop and touch layouts. */
+#catalog.gallery #entries{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));scroll-snap-type:none;align-content:start}
+#catalog.gallery #entries>[role]{height:100%;min-height:0;contain-intrinsic-size:none;content-visibility:visible;container-type:inline-size}
+#catalog.gallery #entries a{display:block;padding:0;transition:scale .16s,rotate .16s}
+#catalog.gallery #entries a:before{inset:0;background:#fbf4e7;clip-path:polygon(0 2%,100% 0,96% 98%,2% 100%);animation:none}
+#catalog.gallery #entries a:after{inset:2.2% 2.7% 25% 3%;height:auto;background:radial-gradient(#2b151327 22%,transparent 24%) 0 0/4px 4px,linear-gradient(133deg,#fff9ee 19%,#d5cdbe);clip-path:polygon(0 3%,100% 0,96% 92%,1% 100%);animation:none}
+#catalog.gallery #entries .active a{rotate:-3deg;scale:1.045}
+#catalog.gallery #entries .active a:after{background:#ef002d url(assets/cover/stars-red.jpg) center/cover}
+#catalog.gallery #entries a>span{position:absolute;padding:0}
+#catalog.gallery #entries .portrait{inset:1% 5% 24%;height:auto}
+#catalog.gallery .portrait img{height:100%;width:100%;filter:drop-shadow(3px 4px 0 #150c164d)}
+#catalog.gallery #entries .level{top:3%;left:-2%;color:white;font:italic min(13cqw,3.6vh)/1 Impact,sans-serif;padding:.09em .39em .24em;background:#19161a;transform:rotate(-5deg);clip-path:polygon(6% 0,100% 6%,90% 98%,0 91%);z-index:1}
+#catalog.gallery #entries .active .level{background:#fff8ee;color:#131013}
+#catalog.gallery #entries .arc{top:5%;right:4%;height:12%;font-size:min(6.8cqw,1.72vh);gap:.1em;white-space:nowrap;color:#160e18}
+#catalog.gallery #entries .active .arc{color:white}
+#catalog.gallery #entries .mini{width:1.4em;height:100%;display:none}
+#catalog.gallery #entries .name{bottom:15%;left:-1%;color:white;background:#161419;font-size:min(10.7cqw,2.6vh);line-height:1.42;transform:skew(-7deg) rotate(-3deg);padding:.07em .87em .14em .62em;max-width:103%;clip-path:polygon(2% 4%,100% 1%,93% 100%,0 98%)}
+#catalog.gallery #entries .active .name{background:var(--scarlet)}
+#catalog.gallery #entries .name.long{font-size:min(8.4cqw,2vh)}
+#catalog.gallery #entries :is(.en,.ja){left:6%;right:5%;bottom:7.5%;font:bold min(6.9cqw,1.75vh)/1.05 Arial;color:#312829;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#catalog.gallery #entries .ja{bottom:2.4%;font-size:min(5.4cqw,1.42vh);color:#716961}
+#catalog.gallery #entries .go{display:none}
+#catalog.gallery #entries .reticle{height:25%;right:11%;top:76%;z-index:2}
+#catalog.gallery #cutin{display:none}
+@media(max-width:950px){
+  #catalog.gallery #entries .name{font-size:clamp(13px,9cqw,19px)}
+  #catalog.gallery #entries .name.long{font-size:clamp(11px,7.8cqw,14px)}
+}
+@media(min-width:951px) and (max-aspect-ratio:3/2){#catalog.gallery #entries{--cols:5}}
+@media(min-width:951px) and (min-aspect-ratio:2/1){#catalog.gallery #entries{--cols:7}}

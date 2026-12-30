@@ -1,0 +1,182 @@
+/* Archive — spread the deck, then draw a card from the pile. */
+.tarot {
+  transform-origin:60% 90%;
+  transition:transform .27s var(--snap);
+}
+.tarot::before,.tarot::after {
+  transform-origin:50% 95%;
+  transition:transform .28s var(--snap);
+}
+.tarot::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:inherit;
+  border:inherit;
+  opacity:0;
+}
+.archive:is(:hover,:focus-visible) .tarot { transform:translate(-5%,-8%) rotate(-34deg) }
+.archive:is(:hover,:focus-visible) .tarot::before { transform:rotate(39deg) }
+.archive:is(:hover,:focus-visible) .tarot::after { opacity:1; transform:rotate(62deg) }
+.archive:is(:hover,:focus-visible) .wing { transform:translate(6%,-7%) rotate(6deg) scale(1.16) }
+.archive:is(:hover,:focus-visible) .scene { background-position:0 0,12px -10px }
+.archive:is(:hover,:focus-visible) .label { rotate:-3deg }
+.archive:active .wing { transform:translate(0,4%) scale(.95) }
+
+/* One continuous illustration. The iron gate rises behind the chain. */
+.fusion .scene::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url('assets/cover/gate.jpg') center/100% 100%;
+  mix-blend-mode:multiply;
+  opacity:.21;
+  transition:transform .38s ease-out,opacity .28s;
+}
+.fusion:is(:hover,:focus-visible) .scene::after { transform:translateY(-100%); opacity:0 }
+.fusion:is(:hover,:focus-visible) .scene::before { filter:none; transform:scale(1.04) }
+.fusion:is(:hover,:focus-visible) .chain { transform:translate(-11%,-12%) rotate(-29deg); transition:transform .28s var(--snap) }
+.fusion:is(:hover,:focus-visible) .label { rotate:2deg; translate:2% 0 }
+
+/* Skills — a local, pointer-tracked scanner. */
+.skills .scene::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background:repeating-linear-gradient(#00160f44 0 1px,transparent 1px 4px);
+}
+.skills:is(:hover,:focus-visible) .scene::after { opacity:1 }
+.skills:is(:hover,:focus-visible) .scene::before { transform:scale(1.07); filter:saturate(1.32) contrast(1.1) }
+.skills:is(:hover,:focus-visible)::before { background:#67ffd6 }
+.skills:is(:hover,:focus-visible) .stamp { transform:rotate(-34deg) scale(1.13) }
+.skills:is(:hover,:focus-visible) .label em:nth-child(2) { background:#66ffd4; color:black }
+.scan {
+  --tick:linear-gradient(#88ffe2,#88ffe2);
+  position:absolute;
+  left:var(--scan-x,72%);
+  top:var(--scan-y,41%);
+  width:23%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  opacity:0;
+  filter:drop-shadow(1px 1px 0 #001b18);
+  background:
+    var(--tick) left top /32% 3px, var(--tick) left top /3px 32%,
+    var(--tick) right top /32% 3px, var(--tick) right top /3px 32%,
+    var(--tick) left bottom /32% 3px, var(--tick) left bottom /3px 32%,
+    var(--tick) right bottom /32% 3px, var(--tick) right bottom /3px 32%;
+  background-repeat:no-repeat;
+}
+.scan::after { content:''; position:absolute; left:-20%; width:140%; top:50%; height:2px; background:#7effd9 }
+.skills:is(:hover,:focus-visible) .scan { opacity:1; animation:lock .25s ease-out }
+.skills:is(:hover,:focus-visible) .scan::after { animation:read .55s ease-out }
+@keyframes lock { from { transform:translate(-50%,-50%) scale(1.8) } }
+@keyframes read { from { top:0 } 65% { top:100% } }
+.label { transition:rotate .18s,translate .18s }
+
+/* Each dialog has its own entrance and composition; content remains pending. */
+dialog[open]::backdrop { animation:dim .23s ease-out }
+@keyframes dim { from { background:#0000 } }
+#section[open]:not([data-section=about]) {
+  width:min(86vw,510px);
+  overflow:visible;
+  isolation:isolate;
+  outline:3px solid #070707;
+}
+#section[open]:not([data-section=about]) h2 { font-size:clamp(24px,3.2vw,36px); margin:14px 0 }
+dialog p { margin:18px 0 24px }
+dialog button:active { scale:.95 }
+.reveal { pointer-events:none }
+dialog[data-section=archive] {
+  width:min(76vw,365px)!important;
+  padding-top:120px;
+  transform:rotate(-4deg);
+  background:linear-gradient(160deg,transparent 18%,#080808 48%),url('assets/cover/arcana-back.webp') center/cover;
+  box-shadow:6px 7px #080808,11px 12px var(--paper),16px 17px #cd061e;
+}
+dialog[open][data-section=archive] { animation:draw .44s var(--snap) both }
+dialog[data-section=archive] .reveal {
+  position:absolute; top:-93px; right:-10%; width:109%; height:218px;
+  background:url('assets/raven.webp') center/contain no-repeat;
+  filter:drop-shadow(2px 2px white);
+}
+dialog[open][data-section=archive] .reveal { animation:wingOut .3s .16s var(--snap) both }
+@keyframes draw {
+  from { transform:translate(var(--from-x),var(--from-y)) perspective(950px) rotateY(102deg) rotate(-18deg) scale(.4); opacity:.2 }
+  62% { opacity:1 }
+  to { transform:perspective(950px) rotateY(0) rotate(-4deg) }
+}
+@keyframes wingOut { from { opacity:0; transform:translateY(28px) scale(.63) } }
+/* The entire portrait arrives from the clicked panel. Both locks spring outward. */
+dialog[open][data-section=fusion] {
+  padding-top:clamp(120px,30vw,175px);
+  border-color:var(--paper);
+  box-shadow:-9px 10px #b8071a;
+  animation:unseal .43s cubic-bezier(.19,.84,.25,1.1) both;
+}
+dialog[data-section=fusion] .reveal {
+  position:absolute;
+  inset:0 0 auto;
+  height:clamp(108px,28vw,160px);
+  background:url('assets/cover/wardens.webp') 99% 10% /174% auto no-repeat #100f13;
+}
+dialog[data-section=fusion] .reveal::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url('assets/cover/gate.jpg') center/cover;
+  mix-blend-mode:multiply;
+  transform-origin:top;
+  opacity:0;
+}
+dialog[open][data-section=fusion] .reveal::before { animation:unlock .43s .08s both }
+dialog[data-section=fusion] .reveal i {
+  position:absolute; width:43%; height:66%; top:60%; opacity:0;
+  background:url('assets/cover/shackle.webp') center/contain no-repeat;
+  filter:grayscale(1) contrast(1.4) drop-shadow(2px 1px #fff);
+  transform-origin:30% 10%;
+}
+dialog[data-section=fusion] .reveal i:first-child { left:-16%; rotate:32deg }
+dialog[data-section=fusion] .reveal i:last-child { right:-16%; scale:-1 1; rotate:-32deg; transform-origin:70% 10% }
+dialog[open][data-section=fusion] .reveal i { animation:release .5s .15s ease-out both }
+dialog[open][data-section=fusion] h2 { animation:confirm .28s .31s var(--snap) both }
+dialog[data-section=fusion] .reveal::after {
+  content:'';
+  position:absolute; width:18%; aspect-ratio:1; bottom:-23%; right:9%;
+  background:url('assets/cover/spark.webp') center/contain no-repeat;
+  filter:drop-shadow(2px 3px #080808);
+}
+dialog[open][data-section=fusion] .reveal::after { animation:keyStar .37s .32s var(--snap) both }
+@keyframes keyStar {
+  from { scale:0; rotate:-82deg }
+  to { scale:1; rotate:14deg }
+}
+@keyframes confirm { from { scale:.7; opacity:0; rotate:5deg } }
+@keyframes unlock {
+  from { opacity:.94; scale:1 1 }
+  to { opacity:0; scale:1 0 }
+}
+@keyframes release {
+  0%,40% { opacity:1; transform:translateX(88%) rotate(-32deg) }
+  62% { opacity:1 }
+  75% { transform:translateX(-8%) rotate(10deg) }
+  100% { opacity:0; transform:translateX(-22%) rotate(18deg) }
+}
+@keyframes unseal {
+  from { transform:translate(var(--from-x),var(--from-y)) scale(.38) rotate(-6deg); opacity:.3 }
+  to { transform:none; opacity:1 }
+}
+@media(max-width:760px) {
+  .scan { width:14% }
+  .skills:is(:hover,:focus-visible) .scan { left:26%; top:45% }
+}
+@media(max-height:550px) {
+  #section[open]:not([data-section=about]) { max-height:88svh; overflow:auto; padding:20px }
+  .reveal { display:none }
+  dialog[open][data-section=archive] { transform:none; animation:none }
+}
+
+

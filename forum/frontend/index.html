@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f11">
+<title>怪盗论坛 · Velvet Lab</title>
+<link rel="icon" href="forum.png">
+<link rel="stylesheet" href="forum.css">
+<link rel="stylesheet" href="sns.css">
+<link rel="stylesheet" href="portraits.css">
+<link rel="stylesheet" href="discussion.css">
+<link rel="stylesheet" href="inbox.css">
+<link rel="stylesheet" href="profiles.css">
+<script defer src="profiles.js"></script>
+<script defer src="inbox.js"></script>
+<link rel="stylesheet" href="submissions.css">
+<script defer src="submissions.js"></script>
+<script defer src="forum.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a href="/index.html" id="home">← Velvet Lab</a><div id="account"></div></div></header>
+<div class="hero"><div class="wrap banner">
+<img src="forum.png" alt=""><a class="logo" href="#all"><small>THE PHANTOM BOARD</small>怪盗<span>论坛</span></a>
+<button id="write" disabled>＋ 发帖</button>
+</div></div>
+<div class="wrap layout">
+<aside><nav id="boards" aria-label="论坛版块"></nav>
+<div class="hint"><b>✦ 词条引用</b><p>写下「坏天气的宠儿」，发布后就能点开特性详情。评价帖请先选择评价对象。</p></div></aside>
+<main id="main" aria-live="polite"><h2>正在连接论坛…</h2></main>
+</div>
+<dialog id="popup"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,75 @@
+/* SNS editor. The six panels use the SNS icon strip on page 440. */
+dialog.sns{
+  --scarlet:#ad1306;
+  color:white;width:min(740px,94vw);max-height:93dvh;overflow-x:hidden;
+  border:5px solid black;outline:5px solid white;box-shadow:0 0 0 10px black,16px 17px #0009;
+  padding:18px 36px 24px 24px;
+  background:radial-gradient(ellipse at 2% 64%,white 0 2px,transparent 3px),
+  radial-gradient(ellipse at 3% 62%,white 0 1px,transparent 2px),
+  radial-gradient(ellipse at 94% 82%,white 0 1.5px,transparent 2.5px),
+  radial-gradient(ellipse at 96% 81%,white 0 1px,transparent 2px),
+  linear-gradient(106deg,#8f0e07,transparent 30%),var(--scarlet);
+  scrollbar-color:#160500 #9e0d04;
+}
+.sns:before{content:'';position:absolute;inset:0 0 auto;height:36px;background:black;clip-path:polygon(6% 0,100% 0,100% 90%)}
+.sns>.line:first-child{margin:0;position:absolute;background:none;inset:6px 9px auto auto;padding:0;gap:0;z-index:2}
+.sns>.line:first-child h2{font-size:17px;margin:0;padding:6px 12px;background:black;transform:rotate(4deg) skew(-7deg)}
+.sns .close{background:black;line-height:1.25;transform:rotate(6deg);margin-left:3px}
+.sns .close:hover{background:white;color:black}
+.sns .sns-banner{position:relative;height:22px;margin:0;pointer-events:none}
+.sns-mark{position:absolute;left:-3%;top:-10px;transform:rotate(-13deg);display:flex;isolation:isolate}
+.sns-mark i{font:1000 71px/.98 'Arial Black',Arial,sans-serif;letter-spacing:-.09em;-webkit-text-stroke:4px;position:relative;transform:rotate(-5deg)}
+.sns-mark i:after{content:'S';position:absolute;inset:0;z-index:-1;-webkit-text-stroke:20px black;color:black}
+.sns-mark i:first-child{color:#ff1d15;transform:rotate(8deg) translateY(9%)}
+.sns-mark i:nth-child(2){transform:rotate(-9deg);z-index:2}
+.sns-mark i:nth-child(2):after{content:'N'}
+.sns-mark i:last-child{transform:rotate(9deg) translateY(3%);z-index:3}
+.sns-board,.sns-selection,.sns .editor,.sns-send{margin-left:21%}
+.sns-board{margin:10px 0 22px 27%;display:flex;align-items:center;gap:10px;transform:rotate(-1deg)}
+.sns-board b{font-size:18px;transform:skew(-10deg);white-space:nowrap}
+.sns-board select{background:#fffdf4;color:black;width:auto;max-width:78%;font-weight:900;padding:6px 28px 6px 12px;box-shadow:4px 4px black}
+.sns-selection:empty{display:none}
+.sns-selection input,.sns .picker input{border-color:black;font-size:16px}
+.sns-selection .row{justify-content:space-between}
+.sns-message{display:grid;grid-template-columns:19% minmax(0,1fr);align-items:start;gap:3%;margin:20px 0 0}
+.sns-author{margin-top:8px;text-align:center}
+.sns-author .avatar{width:94%;margin:auto;height:auto;aspect-ratio:1;object-fit:contain;background:none;transform:none}
+.sns-author b{position:relative;display:inline-block;max-width:100%;padding:3px 9px;background:black;font-size:14px;transform:none}
+.sns-frame{position:relative;isolation:isolate;filter:drop-shadow(4px 6px black)}
+.sns-frame:before,.sns-frame:after{content:'';position:absolute;z-index:-2;inset:-4px;background:white;clip-path:polygon(2% 2%,100% 0,97% 100%,0 96%,1% 28%,-5% 29%,0 17%,1.4% 19%)}
+.sns-frame:after{inset:2px;background:#0a0506;z-index:-1}
+.sns-talk{position:relative;padding:12px 7% 25px 6%}
+.sns-talk:before,.sns-talk:after{content:'';position:absolute;left:-28px;top:31px;width:49px;height:48px;background:white;clip-path:polygon(100% 0,50% 28%,45% 13%,0 100%,100% 68%)}
+.sns-talk:after{background:#0a0506;transform:translate(5px,-1px) scale(.76)}
+.sns-talk input,.sns-talk textarea{color:white;background:transparent;border:0;outline:none;resize:none;padding:10px 0;line-height:1.6}
+.sns-talk input{font-weight:800;font-size:18px;border-bottom:1px dashed #8a8581}
+.sns-talk textarea{min-height:135px;height:20dvh;max-height:230px}
+.sns-talk :focus{box-shadow:0 2px var(--yellow)}
+.sns-talk ::placeholder{color:#c6bcba}
+.sns .editor{margin-top:16px}
+.sns summary{color:black;background:var(--paper);padding:6px 14px;display:inline-block;transform:skew(-6deg);box-shadow:3px 3px black}
+.sns .sample,.sns .picker{margin-top:8px}
+.sns-send small{color:white;font-weight:800}
+.sns-send .primary{font-weight:1000;font-size:22px;padding:6px 30px;background:var(--yellow);color:black;transform:skew(-10deg) rotate(-3deg);box-shadow:5px 5px black}
+.sns-send .primary:after{content:' ➤';font-size:18px}
+.sns-send .primary:hover{background:white;transform:skew(-10deg) rotate(0)}
+@media(max-width:680px){
+ dialog.sns{padding:12px 13px 17px 9px;border-width:3px;outline-width:3px;width:94vw}
+ .sns .sns-banner{height:6vw}
+ .sns-mark{top:-2vw;left:0}
+ .sns-mark i{font-size:10vw;-webkit-text-stroke:2px}
+ .sns-mark i:after{-webkit-text-stroke:11px black}
+ .sns>.line:first-child h2{font-size:13px;padding:4px 8px}
+ .sns>.line:first-child{top:3px;right:3px}
+ .sns .close{font-size:23px}
+ .sns-author b{font-size:11px;padding:2px 4px}
+ .sns-board,.sns-selection,.sns .editor,.sns-send{margin-left:5%}
+ .sns-board{margin:6px 0 8px 30%;gap:6px}.sns-board b{font-size:14px}
+ .sns-board select{padding:5px 4px;font-size:15px}
+ .sns-message{gap:2%;margin-top:14px;grid-template-columns:17% minmax(0,1fr)}
+ .sns-talk{padding:6px 6% 16px}
+ .sns-talk input{font-size:16px}
+ .sns-talk:before,.sns-talk:after{left:-16px;top:25px;width:29px;height:32px}
+ .sns-talk textarea{height:18dvh;min-height:116px}
+ .sns-send .primary{font-size:19px;padding:5px 22px}
+}

@@ -1,0 +1,326 @@
+/* Futaba's skill index */
+#section[open][data-section=skills] {
+  width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
+  border:0;outline:0;box-shadow:none;padding:0;overflow:auto;
+  --signal:#92ff32;--sky:#aeff5e;--white:#fffdf3;--ink:#080c0e;
+  color:var(--white);background:#050a0b;
+  font:600 clamp(14px,min(1.25vw,2.22vh),32px)/1.4 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+#section[data-section=skills] :is(.reveal,#modalTitle),#section[data-section=skills]>small{display:none}
+#section[data-section=skills] #back {
+  position:absolute;z-index:3;top:2.9%;right:2.2%;font-size:1.03em;
+  color:var(--ink);background:var(--white);padding:.52em 1.35em;transform:skew(-9deg) rotate(2deg);
+  box-shadow:.27em .25em #070808;
+}
+#section[data-section=skills] #back:hover{background:var(--signal);color:var(--ink)}
+#skillBook {
+  position:relative;isolation:isolate;
+  width:100%;height:100%;min-width:970px;min-height:595px;
+  --gutter:3.6vw;
+  display:grid;grid-template-columns:54fr 43fr;grid-template-rows:93% 7%;
+  column-gap:3.25vw;padding:0 var(--gutter);
+  background:#52c900;overflow:hidden;
+}
+.sb-world,.sb-world::after{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sb-world{z-index:-2;background:radial-gradient(ellipse at 69% 46%,#9cff19,transparent 52%),linear-gradient(136deg,#1e7106,#54d000 42%,#2cac02 84%);isolation:isolate}
+.sb-world::after{content:"";background:radial-gradient(ellipse at 53% 38%,transparent 42%,#04170085 110%),repeating-linear-gradient(0deg,#0c30000b 0 1px,transparent 1px 4px)}
+.sb-band{
+  position:absolute;left:-14%;width:137%;height:9%;top:27%;transform:rotate(18deg);
+  background:repeating-linear-gradient(90deg,#010501 0 .17em,transparent .17em .42em,#010501 .42em .8em,transparent .8em 1.1em);
+  border-top:.25em solid #0f260c;border-bottom:.35em double #0f260c;
+  opacity:.83;
+}
+.sb-band:before{
+  content:"⚡  ✦  001 //  1011    ◈  010   +  ✧  // 011  101   ▧    ✦ 100     //  1011    ◈  010   +  ✧  // 011  101   ▧    ✦ 100";
+  display:block;white-space:nowrap;padding:.14em 0;
+  font:900 2.8vw/.88 Consolas,monospace;letter-spacing:.1em;color:#081502;background:#54c10d;
+}
+.sb-band:nth-child(2){top:48%;transform:rotate(-31deg)}
+.sb-code{position:absolute;width:24%;height:24%;background:#021401;color:#8aff05;overflow:hidden;font:bold .69em/1.22 Consolas,monospace;
+  border:.3em solid #071a03;mix-blend-mode:multiply;opacity:.82;white-space:pre;letter-spacing:.07em}
+.sb-code span{display:block;width:max-content}
+.sb-code:nth-child(3){left:-7%;top:2%;transform:rotate(-15deg)}
+.sb-code:nth-child(4){left:44%;top:-4%;transform:rotate(12deg)}
+.sb-code:nth-child(5){right:-11%;top:9%;transform:rotate(-13deg)}
+.sb-code:nth-child(6){left:43%;bottom:1%;transform:rotate(12deg)}
+.sb-code:nth-child(7){right:-10%;bottom:13%;transform:rotate(14deg)}
+#skillBook :is(button,input,select){font:inherit;cursor:pointer;border:0;border-radius:0;background:none;color:inherit;padding:0;min-width:0}
+#skillBook :focus-visible,#section[data-section=skills] #back:focus-visible{outline:.14em solid #ffbd44;outline-offset:.12em}
+#skillBook button{font-weight:900;transition:color .12s,background-color .12s,transform .12s}
+#skillBook kbd{display:inline-block;background:#fbfff6;color:#071211;border:none;min-width:1.45em;text-align:center;transform:skew(-9deg);font:bold 1em/1.42 Arial}
+.sb-deck{
+  grid-area:1/1;min-height:0;isolation:isolate;position:relative;display:grid;
+  grid-template-columns:3.14em minmax(0,1fr);grid-template-rows:17% 9% 6.3% minmax(0,1fr);
+  transform:rotate(-2.5deg);margin:.3vh .55em calc(1.25vh + 1.15vw) -.92em;column-gap:1.05em;
+}
+.sb-deck:before,.sb-deck:after{
+  content:"";position:absolute;inset:14% -2.6% -1.6% -2.5%;background:#fff;
+  z-index:-2;clip-path:polygon(0 0,63% 1%,64% 0,100% 2%,99% 25%,100% 24%,99% 98%,66% 99%,64% 98%,1% 100%,0 90%,1% 85%,0 83%);
+}
+.sb-deck:after{inset:15% -1.7% -.4% -1.7%;background:linear-gradient(#040505fa,#030504d9),#050505 url(assets/skills/city.jpg) center/cover;z-index:-1}
+#skillBook .sb-badge {
+  grid-area:1/1/2/3;position:relative;align-self:center;justify-self:start;margin-left:1.15em;
+  display:flex;transform:rotate(-3deg) skew(-10deg);margin-top:-.3em;
+  font-size:min(3.9vw,6.9vh);font-weight:1000;color:#080b0d;line-height:1.05;
+  filter:drop-shadow(.07em .08em #020303) drop-shadow(-.045em -.035em #020303);
+}
+.sb-badge b{background:var(--white);padding:.065em .055em .105em;transform:rotate(-4deg);-webkit-text-stroke:.03em}
+.sb-badge b:nth-child(2){transform:rotate(6deg) translateY(.025em);background:var(--ink);color:var(--white);box-shadow:0 0 0 .05em white}
+.sb-badge b:nth-child(3){transform:rotate(-3deg) translateY(.08em);color:var(--ink);background:var(--signal)}
+.sb-badge b:nth-child(4){transform:rotate(7deg);color:var(--signal);background:var(--ink);box-shadow:0 0 0 .055em var(--signal)}
+.sb-badge span{
+  position:absolute;bottom:-.97em;left:15%;background:var(--signal);padding:.13em 1.35em .13em 1em;
+  font:1000 .28em/1 Arial;letter-spacing:.2em;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);
+}
+.sb-badge i{
+  position:absolute;z-index:-1;left:-1.65em;top:-.38em;width:2.45em;height:2.05em;
+  background:url(assets/skills/necronomicon.png) center/contain no-repeat;
+  transform:rotate(-17deg) skew(10deg);
+}
+.sb-badge:after{
+  content:"";position:absolute;top:-.13em;right:-.33em;width:.68em;height:.68em;background:var(--white);
+  clip-path:polygon(50% 0,58% 37%,100% 50%,59% 58%,50% 100%,41% 60%,0 50%,41% 39%);
+}
+.sb-tabs {grid-area:1/1/2/3;align-self:center;justify-self:end;display:flex;gap:.45em;transform:rotate(.4deg);margin-top:.5em}
+#skillBook .sb-tabs button{
+  padding:.43em .8em;color:white;transform:skew(-9deg) rotate(3deg);background:#020202;
+  white-space:nowrap;font-size:1.16em;
+}
+.sb-tabs button span{font:italic bold .86em Arial;margin-left:.32em;opacity:.82}
+#skillBook .sb-tabs button:nth-child(2){transform:skew(-6deg) rotate(-3deg)}
+#skillBook .sb-tabs button[aria-pressed=true]{background:white;color:#000;box-shadow:-.18em 0 #16c7ff,.19em 0 #ff3c9d,0 .17em #000;transform:skew(-9deg) rotate(-4deg) scale(1.09)}
+#skillBook .sb-tabs button:hover{color:black;background:white}
+.sb-tools{grid-area:2/1/3/3;display:flex;align-items:center;gap:.48em}
+.sb-tools label{
+  position:relative;flex:1;min-width:0;height:2.82em;background:var(--white);display:flex;gap:.6em;
+  align-items:center;transform:skew(-6deg);padding:0 .7em 0 2.75em;
+}
+.sb-tools label:before,.sb-tools label:after{content:"";position:absolute;transform:skew(6deg)}
+.sb-tools label:before{border:.2em solid #041512;border-radius:50%;left:.92em;top:.67em;width:.83em;height:.83em}
+.sb-tools label:after{height:.21em;width:.7em;background:#041512;left:1.76em;top:1.78em;transform:rotate(45deg)}
+#skillBook .sb-tools input{width:100%;height:100%;outline:none;color:#071712;cursor:text;transform:skew(6deg);font-weight:700}
+#skillBook .sb-tools label:focus-within{box-shadow:0 0 0 .17em var(--signal)}
+#skillBook .sb-tools kbd{border:1px solid;color:#52635e;font-size:.88em}
+#skillBook .sb-tools select,#skillBook .sb-tools button{
+  background:#262626;color:white;border-bottom:2px solid #fff;height:2.82em;
+  transform:skew(-6deg);padding:0 .58em;max-width:8em;
+}
+#skillBook .sb-tools select{font-weight:800}
+#skillBook .sb-tools select option{background:#112221;color:white}
+#skillBook .sb-tools button{color:var(--ink);background:var(--signal)}
+#skillBook .sb-tools :is(button,select):hover {border-color:var(--signal);background:#205242;color:white}
+.sb-types {
+  grid-area:3/1/5/2;display:flex;flex-direction:column;align-items:center;gap:.12em;
+  padding:.32em .18em .15em;min-height:0;
+  background:#151515;box-shadow:.25em .28em #000;
+}
+#skillBook .sb-types button{
+  width:100%;flex:1;min-height:0;position:relative;
+  display:grid;place-items:center;transform:skew(-5deg);
+  background:#030908;border-bottom:1px solid #20382f;color:var(--white);font:bold .91em Arial;
+}
+#skillBook .sb-types button:hover {background:#254335;transform:translateX(.22em)}
+#skillBook .sb-types [aria-pressed=true]{transform:translateX(.13em) skew(-7deg) scale(1.12);z-index:1;background:var(--signal);color:var(--ink)}
+#skillBook .sb-types [aria-pressed=true]::after{
+  content:"";position:absolute;right:-.45em;height:100%;width:.56em;background:var(--signal);clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.sb-icon{display:inline-grid;place-items:center;font-style:normal;line-height:1;background-repeat:no-repeat;width:1.85em;vertical-align:middle}
+.sb-types .sb-icon{max-height:2.9vh;max-width:82%;transform:skew(5deg);background-color:#050908}
+.sb-types .sb-icon:not([style]){background:none;font-size:1.45em;line-height:.85}
+.sb-cols{grid-area:3/2;display:flex;align-items:center;color:var(--signal);gap:.9em;padding:0 .9em 0 .34em;font-size:.86em}
+.sb-cols span{flex:1;height:.4em;background:repeating-linear-gradient(115deg,#a6ff5280 0 .18em,transparent .18em .44em);mask-image:linear-gradient(90deg,#000,transparent)}
+.sb-cols b{color:#9ec4b8}
+.sb-list,#skillBook article {position:relative;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:var(--signal) #181818;scrollbar-width:thin}
+.sb-list {grid-area:4/2;margin:0 -.2em 0 -.6em;padding:0 .55em 0 .6em}
+#skillBook[data-group="特性"] :is(.sb-cols,.sb-list){grid-column:1/-1}
+#skillBook .sb-list button{
+  position:relative;display:grid;grid-template-columns:2.7em 3.2em minmax(0,1.35fr) minmax(0,1fr) 4.7em;
+  align-items:center;padding:0 .94em 0 1.2em;
+  width:100%;height:max(2.85em,5.85vh);margin:.15em 0;text-align:left;
+  background:linear-gradient(102deg,#191919,#090909);
+  color:var(--white);border-bottom:1px solid #ffffff25;
+  clip-path:polygon(1.1% 0,100% 0,99% 100%,0 100%);transition:transform .15s;
+}
+#skillBook .sb-list button:hover{background:#154337}
+.sb-list button span{color:#c1c5bd;font-size:.86em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#skillBook strong{width:auto;display:block;letter-spacing:0;transform:none;text-shadow:none}
+.sb-list strong{font-size:1.11em;font-weight:900;line-height:1.14;text-wrap:balance}
+.sb-list [aria-pressed=true] strong{font-style:italic}
+#skillBook article section strong{font-size:1.08em;font-weight:800}
+#skillBook article section a:nth-child(odd){background-color:#1e1e1e}
+#skillBook .sb-list button:not([aria-pressed=true]):hover{transform:translateX(.3em)}
+.sb-list button span:last-child{font:italic 900 1em Arial,sans-serif;text-align:right}
+.sb-list button .hp{color:#ff9680}
+.sb-list button .sp{color:#78dcff}
+#skillBook .sb-list button[aria-pressed=true]{
+  background:linear-gradient(108deg,#ff284f 0 .8%,#ffdd24 .8% 1.4%,#26f07f 1.4% 2%,#00b5ff 2% 2.6%,white 2.6% 97%,#99ff30 97% 97.5%,#00e4ff 97.5% 98.1%,#ff387d 98.1% 99%,white 99%);color:#040c0a;transform:translateX(-.32em) rotate(-.65deg);
+  clip-path:polygon(0 0,100% 0,98.6% 47%,100% 51%,98% 100%,0 100%,.9% 50%);
+  box-shadow:none;
+}
+#skillBook .sb-list button[aria-pressed=true] span{color:#061a14}
+#skillBook .sb-list button[aria-pressed=true]:focus-visible{outline:none;box-shadow:none}
+.sb-list .sb-icon{background-color:#050909;box-shadow:0 0 0 .17em #050909;text-align:center;color:var(--signal);max-height:1.45em}
+.sb-list .sb-icon:not([style]){font-size:1.22em;width:1.5em}
+.sb-art{
+  position:absolute;top:0;right:0;z-index:-1;width:46%;height:56%;
+  --photo:min(46vw,79vh);--offset:calc((100% - var(--photo)) * .72);
+  pointer-events:none;
+}
+.sb-navi,.sb-royal{
+  position:absolute;top:.5vh;width:var(--photo);height:auto;right:var(--offset);overflow:visible;
+  filter:grayscale(1) contrast(1.62) brightness(1.08);
+}
+.sb-royal{display:none;transform:rotate(176deg);top:-5%;right:-3%;width:min(42vw,73vh);filter:grayscale(1) contrast(1.8) brightness(1.12)}
+#skillBook[data-pose="inverted"] .sb-royal{display:block}
+#skillBook[data-pose="inverted"] .sb-navi{display:none}
+.sb-scope{
+  position:absolute;display:grid;place-items:center;
+  top:calc(1vh + var(--photo)*.241);right:calc(var(--offset) + var(--photo)*.804);
+  width:calc(var(--photo)*.163);aspect-ratio:1;
+  color:#fcfffa;border-radius:50%;background:#070d0c;box-shadow:0 0 0 .15em #080909,0 0 0 .3em #f9fff2;
+}
+.sb-orbit{position:absolute;width:calc(var(--photo)*.248);top:calc(1vh + var(--photo)*.1985);right:calc(var(--offset) + var(--photo)*.7615);color:var(--ink);opacity:.76}
+.sb-scope::before,.sb-scope:after{
+  content:"";position:absolute;border-radius:50%;inset:-17%;border:.21em solid #001412;
+  border-block-color:transparent;rotate:30deg;
+}
+.sb-scope:after{inset:7%;border:.1em dashed var(--signal);rotate:0deg}
+.sb-scope .sb-icon{font-size:min(2.7vw,4.9vh);max-height:47%;color:var(--signal)}
+.sb-scope .sb-icon:not([style]){max-height:none;font-size:min(3.6vw,6.5vh)}
+#skillBook article{
+  grid-area:1/2/-2/3;align-self:end;height:61%;
+  margin:0 calc(-1 * var(--gutter)) 0 -1.05em;
+  padding:2.3em var(--gutter) 1.5em 1.75em;overflow-wrap:anywhere;scroll-padding-top:2.2em;
+  background:linear-gradient(177deg,#fff 0 7%,transparent 7.1%),#080808;
+  border-left:.36em solid white;
+  clip-path:polygon(0 5%,80% 0,78% 1.5%,100% .4%,100% 100%,2% 100%,0 70%);
+}
+#skillBook article:focus-visible{outline:0;box-shadow:inset -5px 0 var(--signal)}
+#skillBook .sb-name{display:flex;gap:1em;align-items:center;justify-content:space-between;line-height:1.16;transform:rotate(-2deg);margin:0 0 1.15em}
+#skillBook .sb-name>div:first-child{flex:1;min-width:0;container-type:inline-size}
+#skillBook .sb-name h3{font-size:clamp(1.36em,calc(95cqi / var(--chars)),2.2em);text-wrap:balance;margin:0;font-weight:1000;font-style:italic;letter-spacing:.03em;text-shadow:.045em .055em #40621c}
+.sb-name span{display:block;color:var(--signal);font:italic 800 1em Arial;letter-spacing:.045em;margin-top:.22em}
+.sb-name>div:last-child{text-align:right;margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:.9em}
+#skillBook .sb-name b{color:#fff;font-size:1.07em;font-style:italic}
+#skillBook .sb-name strong{display:block;background:var(--signal);color:#071011;clip-path:polygon(12% 0,100% 0,91% 100%,0 93%);padding:.21em 1em .21em 1.1em;font:italic 1000 1.36em Arial,sans-serif}
+#skillBook article p{
+  font-size:1.17em;font-weight:800;line-height:1.65;color:#0a1212;background:var(--white);
+  position:relative;padding:.62em 1.05em;transform:skew(-4deg);margin:1em 0;box-shadow:.22em .22em var(--signal);
+}
+#skillBook article p::before{content:"";position:absolute;width:1.74em;height:.73em;bottom:99%;left:61%;background:inherit;clip-path:polygon(0 100%,100% 0,65% 100%)}
+#skillBook article>div:not(.sb-name){margin:.65em 0;line-height:1.65}
+#skillBook article b,#skillBook article summary{color:var(--signal)}
+#skillBook article a{text-decoration:underline;text-underline-offset:.2em}
+#skillBook article a:hover{color:var(--signal)}
+#skillBook article section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42em .75em;margin:1.16em 0}
+#skillBook article h4 {grid-column:1/-1;display:flex;gap:.6em;align-items:center;margin:0 0 .4em;font-size:1em;color:var(--signal)}
+.sb-name + p + section h4:before{content:"";background:var(--signal);width:.36em;height:1em;transform:skew(-14deg)}
+#skillBook article h4:after{content:"";flex:1;height:1px;background:#3f7264}
+#skillBook article h4 span{font:italic bold .86em Arial;color:var(--white)}
+#skillBook article section a{
+  display:grid;grid-template-columns:2.58em 1fr auto;grid-template-rows:1fr 1fr;
+  align-items:center;column-gap:.5em;padding:.32em .68em .32em .42em;text-decoration:none;
+  transform:skew(-4deg);background:#161616;border-bottom:1px solid #454545;min-height:3.8em;
+}
+#skillBook article section a:is(:hover,:focus-visible){background:#325900}
+#skillBook article section :is(img,svg){grid-area:1/1/3/2;height:2.9em;width:2.35em;object-fit:contain;color:#d0e9df;transform:skew(4deg) rotate(-5deg)}
+#skillBook article section a span{grid-area:2/2;align-self:start;color:var(--signal);font-weight:800;font-size:.86em}
+#skillBook article section a:after{content:"↗";grid-area:1/3/3/4;color:#83aa9e}
+#skillBook article section a strong{align-self:end;transform:skew(4deg)}
+#skillBook article section a strong.sb-long{font-size:.9em}
+#skillBook .sb-list button[aria-pressed=true]::before{
+  content:"";position:absolute;left:.16em;top:18%;width:.82em;height:64%;background:#041611;
+  clip-path:polygon(0 0,100% 50%,0 100%,25% 50%);
+}
+#skillBook details{margin-top:1.1em;color:#b2d7cb;font-size:.91em;line-height:1.75}
+#skillBook summary{cursor:pointer}
+#skillBook details a{margin-right:1em}
+.sb-base{
+  grid-area:2/1/3/-1;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);
+  display:flex;align-items:center;gap:2em;border-top:2px solid var(--signal);background:#030303;position:relative;z-index:2;
+}
+.sb-base button:nth-child(2){margin-right:auto}
+#skillBook .sb-base button[aria-pressed=true],.sb-base button[aria-pressed=true] b{color:var(--signal)}
+.sb-base span{display:inline-flex;align-items:center;gap:.6em;font-size:.94em}
+.sb-empty .sb-list{background:url(assets/skills/necronomicon.png) center/auto 65% no-repeat}
+#skillBook.sb-empty h3{font-size:1.7em;margin:.35em 0}
+@media (prefers-reduced-motion:no-preference){
+  #section[open][data-section=skills]{animation:sb-boot .27s ease-out}
+  #section[open] .sb-art{transform-origin:47% 26%;animation:sb-pull .68s cubic-bezier(.2,.64,.14,1) both}
+  #section[open] .sb-deck{animation:sb-stack .43s .22s cubic-bezier(.19,.83,.23,1.08) backwards}
+  #section[open] #skillBook article{animation:sb-report .35s .31s ease-out backwards}
+  .sb-code span{animation:sb-scroll 6s linear infinite}
+  .sb-code:nth-child(even) span{animation-duration:10s}
+  .sb-royal{animation:sb-invert .42s ease-out}
+  @keyframes sb-invert{from{transform:rotate(149deg) translateY(50%)}}
+  @keyframes sb-scroll{to{transform:translateY(-50%)}}
+  @keyframes sb-stack{from{transform:translateX(-55%) rotate(-13deg);opacity:0}}
+  @keyframes sb-report{from{transform:translateY(35%) rotate(6deg);opacity:0}}
+  @keyframes sb-pull{from{transform:translate(-39vw,28vh) scale(3.9)}to{transform:none}}
+  .sb-name{animation:sb-read .15s ease-out}
+  .sb-scope:before{animation:sb-dial 16s linear infinite}
+  .sb-orbit{animation:sb-dial 36s linear reverse infinite}
+  @keyframes sb-dial{to{transform:rotate(360deg)}}
+  @keyframes sb-boot{from{clip-path:inset(49.6% 0)}to{clip-path:inset(0)}}
+  @keyframes sb-read{from{transform:rotate(-2deg) translateX(1em);opacity:.3}}
+}
+@media (max-width:1150px){
+  #skillBook .sb-tabs button{font-size:.95em;padding:.5em .55em}
+  .sb-list strong{font-size:1.04em}
+}
+.sb-dismiss{display:none}
+@media(max-width:950px){
+  #section[data-section=skills] #back{top:10px;right:3%;padding:.6em .58em;min-height:40px;background:black;color:white}
+  #skillBook{min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;--banner:clamp(84px,12dvh,135px)}
+  #skillBook .sb-art{top:0;right:12%;width:51%;--photo:min(51vw,240px);--offset:0px;animation:none}
+  .sb-art .sb-royal{width:var(--photo);top:-1%}
+  .sb-art .sb-scope,.sb-art .sb-orbit,#skillBook kbd,.sb-base span{display:none}
+  #skillBook .sb-deck{margin:0;transform:none;animation:none;flex:1;padding:0 4vw;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--banner) 46px auto auto 34px minmax(0,1fr)}
+  .sb-deck:before,.sb-deck:after{inset:calc(var(--banner) + 12px) 0 0;clip-path:polygon(0 10px,100% 0,100% 100%,0 100%)}
+  .sb-deck:after{top:calc(var(--banner) + 16px)}
+  #skillBook .sb-badge{grid-area:1/1;font-size:clamp(25px,7.8vw,40px);margin:0 0 0 .18em}
+  .sb-deck .sb-tabs{grid-area:2/1;margin:0;width:100%;justify-content:space-around}
+  #skillBook .sb-tabs button{font-size:15px;min-height:40px;flex:1;padding:.25em .35em}
+  .sb-deck .sb-tools{grid-area:3/1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:9px 0}
+  .sb-tools label{grid-column:1/-1;font-size:16px}
+  #skillBook .sb-tools :is(select,button){max-width:none;min-width:0;width:100%;font-size:16px;padding:0 .45em;height:41px}
+  .sb-deck .sb-types{grid-area:4/1;flex-direction:row;overflow:auto;gap:4px;padding:4px}
+  #skillBook .sb-types button{flex:0 0 42px;height:38px}
+  #skillBook .sb-types button:after{display:none}
+  .sb-deck .sb-cols{grid-area:5/1;font-size:14px}
+  .sb-deck .sb-list{grid-area:6/1;margin:0;padding:0 0 6px}
+  #skillBook .sb-list button{height:auto;min-height:56px;grid-template-columns:38px 42px minmax(0,1fr) 66px;grid-template-rows:auto auto;padding:7px 12px}
+  .sb-list button>*{grid-row:1/3}
+  .sb-list button strong{grid-area:1/3;align-self:end;font-size:16px}
+  .sb-list button span:nth-child(4){grid-area:2/3;align-self:start}
+  #skillBook .sb-list button[aria-pressed=true]{transform:skew(-3deg)}
+  .sb-base{margin:0;padding-bottom:env(safe-area-inset-bottom)}
+  .sb-base button{min-height:44px}
+  .sb-base:after{content:"点按查看详情";color:#b6d3b8;font-size:13px}
+  #skillBook article{display:none}
+  #skillBook.sb-reading .sb-deck>*:not(.sb-badge){visibility:hidden}
+  #skillBook.sb-reading article{display:block;position:absolute;inset:var(--banner) 0 calc(52px + env(safe-area-inset-bottom));height:auto;margin:0;align-self:stretch;padding:20px 5%;font-size:16px;clip-path:none;border:0;border-top:4px solid var(--signal);background:#080a09;animation:none}
+  #skillBook.sb-reading .sb-base{display:none}
+  #skillBook.sb-reading .sb-dismiss{display:block;min-height:52px;padding-bottom:env(safe-area-inset-bottom);background:var(--signal);color:black;font-size:17px}
+  .sb-empty .sb-base:after{content:"未找到匹配项"}
+  .sb-empty .sb-list:before{content:"试试其他关键词，或重置筛选";display:block;text-align:center;padding:12px;color:var(--signal)}
+  #skillBook[data-group="特性"] .sb-tools select{grid-column:1/3}
+}
+@media(min-width:551px) and (max-width:950px) and (max-height:570px){
+  #skillBook{--banner:58px}
+  #skillBook .sb-badge{font-size:19px}
+  .sb-deck .sb-types,.sb-deck .sb-cols,.sb-badge span{display:none}
+  .sb-deck .sb-tools{display:flex;padding:3px 0}
+  #skillBook .sb-tools select{width:23%}
+  #skillBook .sb-tools button{width:auto}
+  #skillBook .sb-deck{grid-template-rows:var(--banner) 42px auto 0 0 minmax(0,1fr)}
+}
+@media(max-width:550px) and (max-height:610px){
+  #skillBook{--banner:68px}
+  #skillBook .sb-badge{font-size:24px}
+  .sb-deck .sb-types{display:none}
+}
+@media(max-width:950px) and (max-height:400px){
+  #skillBook .sb-base{display:none}
+  #skillBook .sb-tools label{font-size:14px}
+}
