@@ -1,38 +1,64 @@
+[![Velvet Lab · 立即访问网站 · Open website](docs/open.svg)](https://velvet-lab.pages.dev/)
+
+## [国内站 ↗](http://47.111.8.243:8081/)　[国际站 ↗](https://velvet-lab.pages.dev/)
+
+**选择网站语言**　[简体中文](https://velvet-lab.pages.dev/?lang=zh)　·　[English](https://velvet-lab.pages.dev/?lang=en)　·　[日本語](https://velvet-lab.pages.dev/?lang=ja)
+
 # Velvet Lab
 
-[中文](https://velvet-lab.pages.dev/?lang=zh) · [English](https://velvet-lab.pages.dev/?lang=en) · [日本語](https://velvet-lab.pages.dev/?lang=ja)
+想合出一只带「八艘跳跃」和「疾风吸收」的义经？在 [合体计算器](https://velvet-lab.pages.dev/?lang=zh#buildPlanner) 里点 **义经示例 → 计算路线**，就能看到先合哪两只、哪些技能要保留、何时需要升级。试用示例无需上传存档。
 
-## 中文
+| 我想做什么 | 直接打开 |
+| --- | --- |
+| 根据自己的全书规划路线，指定面具、特性和八个技能 | [配装规划](https://velvet-lab.pages.dev/?lang=zh#buildPlanner) |
+| 查两只面具的合体结果，或反查目标配方 | [基础合体](https://velvet-lab.pages.dev/?lang=zh#basic) |
+| 对照 232 只面具的中英日名称、属性和技能 | [面具图鉴](https://velvet-lab.pages.dev/?lang=zh#archive) |
+| 查找 525 项技能与特性的效果和来源 | [技能图鉴](https://velvet-lab.pages.dev/?lang=zh#skills) |
+| 选一套现成配装，带入计算器再调整 | [28 套推荐配装](https://velvet-lab.pages.dev/?lang=zh#recommended) |
+| 讨论攻略、分享配装或投稿 | [怪盗论坛（国内站）](http://47.111.8.243:8081/forum/) |
 
-《女神异闻录 5 皇家版》非官方玩家工具。选定目标面具、特性和八个技能，查看每一步需要的素材和继承选择。也可以从 28 套推荐配装开始，或浏览面具和技能图鉴。
-
-本仓库包含中文版前端、全书 JSON 导入、合体计算与论坛代码。未附带游戏图片、音视频、原始存档解析组件、用户数据和部署凭据。本地界面会缺少素材，完整体验请访问上面的在线版。
+在线计算器可在浏览器内读取 PC / Steam 存档或全书 JSON。想用自己的素材时，先读取存档，再勾选「从我的全书出发」。计算前请核对 DLC 设置和面具解锁条件。
 
 ## English
 
-An unofficial Persona 5 Royal toolkit. Pick a Persona, a trait and eight skills to plan a fusion route, or start with one of 28 builds. Browse the compendium and look up skills.
+[Open the planner](https://velvet-lab.pages.dev/?lang=en#buildPlanner) and select **Example → Plan** to try a Yoshitsune build without a save. For a custom route, load your Compendium, pick a Persona, a trait and eight skills, then follow the fusion and inheritance steps.
 
-This snapshot includes the Chinese frontend, compendium JSON import, fusion planner and forum code. Game artwork, media, raw save parsing, user data and deployment credentials are excluded. Use the links above for the full visual experience.
+[Persona index](https://velvet-lab.pages.dev/?lang=en#archive) · [Skills and traits](https://velvet-lab.pages.dev/?lang=en#skills) · [Recommended builds](https://velvet-lab.pages.dev/?lang=en#recommended)
 
 ## 日本語
 
-『ペルソナ５ ザ・ロイヤル』の非公式ファンツールです。ペルソナ、特性、スキル8つを指定し、合体手順と継承内容を確認できます。おすすめ構成28件や図鑑からも探せます。
+[合体計算](https://velvet-lab.pages.dev/?lang=ja#buildPlanner)で **「例」→「計算」** を選ぶと、セーブデータなしでヨシツネの合体手順を確認できます。自分の全書を使う場合は、データを読み込み、目標のペルソナ、特性、スキル8つを指定してください。
 
-収録内容は中国語版フロントエンド、全書JSONの読み込み、合体計算、掲示板のコードです。ゲーム画像、映像、音声、セーブデータ解析機能、ユーザーデータ、認証情報は含みません。素材を含む画面は上記のサイトでご覧ください。
+[ペルソナ図鑑](https://velvet-lab.pages.dev/?lang=ja#archive) · [スキルと特性](https://velvet-lab.pages.dev/?lang=ja#skills) · [おすすめ構成](https://velvet-lab.pages.dev/?lang=ja#recommended)
 
-## Local checks
+## 开发说明 · Development
 
-Run with Node.js 24 from the repository root.
+本仓库收录中文版前端、全书 JSON 导入、合体规划和论坛源码。游戏图片、音视频、原始存档解析组件、玩家数据和部署凭据均未收录。完整界面请使用上方网站入口。
 
-    node check.cjs
+This source snapshot includes the Chinese frontend, JSON import, planner and forum. Game media, raw save parsing, player data and deployment credentials are excluded.
 
-Start a local forum with an empty database in forum/data.
+このリポジトリには中国語版の画面、全書JSONの読み込み、合体計算、掲示板のコードを収録しています。ゲーム素材、セーブデータ解析機能、利用者データ、認証情報は含みません。
 
-    cd forum
-    node backend/server.mjs
+<details>
+<summary>本地检查与论坛启动 · Local checks · Node.js 24</summary>
 
-Open http://127.0.0.1:8082/forum/ for the forum. The static frontend and the forum require same-origin routing for integrated features.
+在仓库根目录验证义经配装。运行成功后会显示面具、技能与特性、推荐配装的数量。
 
-## Credits
+```sh
+node check.cjs
+```
+
+启动本地论坛。首次运行会在 `forum/data` 下创建空数据库。
+
+```sh
+cd forum
+node backend/server.mjs
+```
+
+启动后打开 [本机论坛](http://127.0.0.1:8082/forum/)。静态前端与论坛需要同源路由才能使用投稿等集成功能。
+
+</details>
+
+## 致谢 · Credits
 
 Fusion and skill data adapt [chinhodado/persona5_calculator](https://github.com/chinhodado/persona5_calculator). See [Apache 2.0](site/fusion-license.txt) and the source file notices. The forum uses [jpeg-js](forum/backend/jpeg-js/LICENSE). Persona 5 Royal belongs to its respective rights holders. This fan project is independent of ATLUS and SEGA.

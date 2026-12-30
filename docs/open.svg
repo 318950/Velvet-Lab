@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 212" width="1080" height="212" role="img" aria-labelledby="title">
+  <title id="title">Velvet Lab · 立即访问网站 · Open website</title>
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#171218" opacity=".25"/>
+    </pattern>
+  </defs>
+  <path fill="#141216" d="M0 0h1080v212H0z"/>
+  <path fill="#ed0027" d="M0 0h116L0 173zm1080 0H605l-96 147 103-22-88 87h556z"/>
+  <path fill="url(#dots)" d="M1080 0H605l-96 147 103-22-88 87h556z"/>
+  <g transform="rotate(-3 266 106)" fill="#fff9eb">
+    <text x="64" y="65" font-family="Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="5">PERSONA 5 ROYAL</text>
+    <text x="55" y="149" font-family="Georgia,serif" font-weight="900" font-size="90" letter-spacing="-5">Velvet Lab</text>
+    <path fill="#ed0027" d="M56 165l396-5-389 16z"/>
+  </g>
+  <g transform="rotate(-3 825 100)">
+    <path fill="#0e0d10" d="M643 59h403l-26 119H618z"/>
+    <path fill="#fff9eb" d="M635 49h402l-26 118H610z"/>
+    <g fill="#141216" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="900">
+      <text x="665" y="109" font-size="44">立即访问网站</text>
+      <text x="665" y="144" font-size="22" letter-spacing="3">OPEN WEBSITE</text>
+    </g>
+    <path fill="none" stroke="#e60027" stroke-width="12" d="M934 134l50-50m-48 0h48v48"/>
+  </g>
+</svg>
