@@ -1,10 +1,14 @@
-[![Velvet Lab · 立即访问网站 · Open website](docs/open.svg)](https://velvet-lab.pages.dev/)
+# Velvet Lab · 女神异闻录 5 皇家版
 
 ## [国内站 ↗](http://47.111.8.243:8081/)　[国际站 ↗](https://velvet-lab.pages.dev/)
 
 **选择网站语言**　[简体中文](https://velvet-lab.pages.dev/?lang=zh)　·　[English](https://velvet-lab.pages.dev/?lang=en)　·　[日本語](https://velvet-lab.pages.dev/?lang=ja)
 
-# Velvet Lab
+[![Velvet Lab 首页，点击打开网站 · Open Velvet Lab](docs/home.jpg)](https://velvet-lab.pages.dev/)
+
+| [合体计算器](https://velvet-lab.pages.dev/?lang=zh#buildPlanner) | [面具图鉴](https://velvet-lab.pages.dev/?lang=zh#archive) | [技能图鉴](https://velvet-lab.pages.dev/?lang=zh#skills) |
+| :---: | :---: | :---: |
+| [![义经八技能配装](docs/buildPlanner.jpg)](https://velvet-lab.pages.dev/?lang=zh#buildPlanner) | [![面具列表与塔罗牌筛选](docs/archive.jpg)](https://velvet-lab.pages.dev/?lang=zh#archive) | [![技能效果与消耗](docs/skills.jpg)](https://velvet-lab.pages.dev/?lang=zh#skills) |
 
 想合出一只带「八艘跳跃」和「疾风吸收」的义经？在 [合体计算器](https://velvet-lab.pages.dev/?lang=zh#buildPlanner) 里点 **义经示例 → 计算路线**，就能看到先合哪两只、哪些技能要保留、何时需要升级。试用示例无需上传存档。
 
@@ -33,11 +37,11 @@
 
 ## 开发说明 · Development
 
-本仓库收录中文版前端、全书 JSON 导入、合体规划和论坛源码。游戏图片、音视频、原始存档解析组件、玩家数据和部署凭据均未收录。完整界面请使用上方网站入口。
+本仓库收录中文版前端、全书 JSON 导入、合体规划和论坛源码。除上方网页截图外，游戏图片、音视频、原始存档解析组件、玩家数据和部署凭据均未收录。完整界面请使用上方网站入口。
 
-This source snapshot includes the Chinese frontend, JSON import, planner and forum. Game media, raw save parsing, player data and deployment credentials are excluded.
+This source snapshot includes the Chinese frontend, JSON import, planner and forum. Apart from the website screenshots above, game media, raw save parsing, player data and deployment credentials are excluded.
 
-このリポジトリには中国語版の画面、全書JSONの読み込み、合体計算、掲示板のコードを収録しています。ゲーム素材、セーブデータ解析機能、利用者データ、認証情報は含みません。
+このリポジトリには中国語版の画面、全書JSONの読み込み、合体計算、掲示板のコードを収録しています。上記のサイト画面を除き、ゲーム素材、セーブデータ解析機能、利用者データ、認証情報は含みません。
 
 <details>
 <summary>本地检查与论坛启动 · Local checks · Node.js 24</summary>
